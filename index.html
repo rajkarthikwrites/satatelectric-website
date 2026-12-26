@@ -104,6 +104,15 @@ td:first-child{color:var(--grey)}
 footer{background:var(--mist);position:relative;z-index:5}
 footer .inner{padding-top:18px;padding-bottom:26px;display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;font-size:12px;letter-spacing:-.01em;color:var(--grey);border-top:1px solid var(--line);max-width:1024px}
 
+@media (min-width:761px){
+  /* text sits on its own white panel so the motor can never run through it */
+  .card,.hero .card{padding:24px 26px 22px;background:rgba(255,255,255,.86);border-radius:26px;box-shadow:0 0 0 1px rgba(0,0,0,.05),0 14px 40px rgba(0,0,0,.08);-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px)}
+  .hero .card{align-self:flex-start;text-align:left;width:min(470px,100%)}
+  .hero .card h1{font-size:clamp(30px,3.2vw,44px);margin:0 0 10px}
+  .hero .card p{margin:0;font-size:19px}
+  .hero .cue{justify-content:flex-start}
+  .hero .big{font-size:min(17vw,32svh)}
+}
 @media (max-width:760px){
   nav a:not(.btn){display:none}
   .big{font-size:21vw;font-size:min(21vw,30svh);max-width:100%} .big.long{font-size:15vw;font-size:min(15vw,26svh)}

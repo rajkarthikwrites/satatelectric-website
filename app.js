@@ -224,7 +224,7 @@
     row({})
   ];
   //           azimuth elev  dist  targetZ spin(rad/s)
-  var CAM = [[0.80, 0.26, 700, 4, 0.9], [1.00, 0.22, 780, 0, 0.5], [0.52, 0.24, 540, 0, 0.35], [0.42, 0.28, 400, 40, 0],
+  var CAM = [[0.80, 0.26, 740, 4, 0.9], [1.00, 0.22, 780, 0, 0.5], [0.52, 0.24, 540, 0, 0.35], [0.42, 0.28, 400, 40, 0],
              [0.66, 0.32, 385, 0, 0], [1.04, 0.2, 490, 6, 0.25], [1.20, 0.17, 1200, -36, 0], [0.78, 0.24, 590, 4, 3.2]];
   //            azimuth elev dist targetZ   (phones, held upright)
   var CAMP = [[0.70, 0.26, 900, 4], [0.78, 0.24, 1280, 0], [0.45, 0.22, 860, 0], [0.50, 0.28, 900, 72], [0.6, 0.32, 620, 0], [0.78, 0.22, 780, 6], [0.98, 0.2, 1820, -20], [0.7, 0.24, 900, 4]];
@@ -310,7 +310,7 @@
     cam.lookAt(0, 0, tz);
     // keep the motor clear of the text: nudge it up on phones, a touch right on desktop
     var hero = 1 - Math.min(1, pShown);   // the opening screen has centred text, so the motor sits centred and higher
-    if (portrait) cam.setViewOffset(W, H, 0, Math.round(H * (0.17 - 0.14 * hero)), W, H); else cam.setViewOffset(W, H, Math.round(-W * 0.06 * (1 - hero)), Math.round(H * (0.02 + 0.13 * hero)), W, H);
+    if (portrait) cam.setViewOffset(W, H, 0, Math.round(H * (0.17 - 0.14 * hero)), W, H); else cam.setViewOffset(W, H, Math.round(-W * (0.10 - 0.02 * hero)), Math.round(H * (0.02 - 0.17 * hero)), W, H);
 
     var mid = (zmin + zmax) / 2;
     key.position.set(260, 620, mid + 420); key.target.position.set(0, 0, mid);
