@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Satat Electric</title>
+<meta name="claude:search" content="Website for Satat Electric, a maker of 48 V traction motors with a rare-earth-free ferrite rotor. As you scroll, a 3D motor comes apart into housing, stator, coils, rotor, magnets, shaft and bearings, then reassembles. Clean white page with large tight sans-serif type, giant blue words behind the motor, rounded cards and a frosted navigation bar, followed by specifications, simulation results and project status. Product landing page with an exploded-view scroll animation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Michroma&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Layout idea: one fixed 3D stage; a giant word scrolls behind the motor, quiet centred type in front. */
+  --white:#ffffff;
+  --mist:#f5f5f7;          /* alternate section ground */
+  --ink:#1d1d1f;           /* headlines and body */
+  --grey:#6e6e73;          /* secondary text */
+  --line:#d2d2d7;          /* hairlines */
+  --blue:#0071e3;          /* links, buttons and the giant words */
+  --amber:#bf4800;         /* eyebrow labels */
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--white);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.47;letter-spacing:-.022em;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid rgba(0,113,227,.55);outline-offset:3px;border-radius:6px}
+
+.sweep{position:fixed;inset:0;z-index:0;background:linear-gradient(180deg,var(--white) 0%,var(--white) 40%,var(--mist) 100%)}
+#stage{position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;display:block;z-index:2;pointer-events:none}
+#labels{position:fixed;inset:0;z-index:3;pointer-events:none}
+.lab{position:absolute;font-size:12px;font-weight:500;letter-spacing:-.01em;color:var(--ink);white-space:nowrap;transform:translate(-50%,-50%);padding:5px 11px;background:rgba(255,255,255,.8);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);border-radius:99px;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 4px 14px rgba(0,0,0,.08);opacity:0}
+
+header{position:fixed;top:0;left:0;right:0;z-index:6;height:48px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 max(22px,calc((100vw - 1024px)/2));background:rgba(255,255,255,.72);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.08)}
+.mark{font-family:"Michroma",var(--sans);font-weight:400;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--ink);white-space:nowrap}
+.mark span{color:var(--grey)}
+.mark:hover{text-decoration:none}
+.mark i{width:18px;height:18px;border-radius:50%;background:var(--ink);position:relative;flex:none}
+.mark i::after{content:"";position:absolute;inset:5px;border-radius:50%;border:2.5px solid #f08a3c}
+nav{display:flex;align-items:center;gap:clamp(16px,3vw,34px);font-size:12px;letter-spacing:-.01em}
+nav a{color:var(--ink);opacity:.8;padding:8px 0}
+nav a:hover{opacity:1;text-decoration:none}
+nav a.btn{background:var(--blue);color:#fff;opacity:1;padding:5px 13px;border-radius:99px}
+nav a.btn:hover{background:#0077ed}
+
+main{position:relative}
+.eyebrow{font-size:17px;font-weight:600;letter-spacing:-.02em;color:var(--amber)}
+
+/* the giant word: sits behind the 3D stage and scrolls with the page */
+.big{position:relative;z-index:1;font-weight:700;color:var(--blue);line-height:.86;letter-spacing:-.055em;margin:0;text-align:center;white-space:nowrap;font-size:min(26vw,58svh);user-select:none}
+.big.long{font-size:min(18vw,48svh)}
+
+.hero,.ch{min-height:108svh;position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(76px,13svh,140px) max(22px,calc((100vw - 1180px)/2)) clamp(22px,6svh,60px)}
+.card{position:relative;z-index:4;width:min(420px,100%)}
+.card h1,.card h2{font-weight:600;font-size:clamp(28px,3vw,40px);line-height:1.08;letter-spacing:-.03em;margin:6px 0 10px;text-wrap:balance}
+.card p{margin:0 0 10px;color:var(--grey);max-width:40ch}
+.card dl{margin:14px 0 0;display:grid;grid-template-columns:auto 1fr;font-size:14px;letter-spacing:-.016em;border-top:1px solid var(--line)}
+.card dt,.card dd{padding:8px 0;border-bottom:1px solid var(--line)}
+.card dt{color:var(--grey);padding-right:20px} .card dd{margin:0;font-variant-numeric:tabular-nums}
+.hero .card{align-self:center;text-align:center;width:min(720px,100%)}
+.hero .card h1{font-size:clamp(32px,4.6vw,56px);line-height:1.05;margin:4px auto 10px}
+.hero .card p{font-size:clamp(17px,1.7vw,21px);max-width:34em;margin:0 auto}
+.axis{font-size:14px;color:var(--grey);margin:0 0 4px}
+.axis b{color:var(--amber);font-weight:600}
+.cue{margin-top:16px;display:flex;justify-content:center;flex-wrap:wrap;gap:8px 26px;font-size:clamp(17px,1.5vw,19px)}
+.cue a::after{content:" ›"}
+.switch{display:inline-flex;margin-top:16px;background:rgba(118,118,128,.12);border-radius:99px;padding:3px}
+.switch button{font:500 14px var(--sans);letter-spacing:-.016em;color:var(--ink);background:transparent;border:0;padding:8px 16px;border-radius:99px;cursor:pointer;min-height:36px}
+.switch button[aria-pressed="true"]{background:var(--white);box-shadow:0 1px 4px rgba(0,0,0,.16);font-weight:600}
+
+/* solid sections after the story */
+.solid{background:var(--white);position:relative;z-index:5}
+.solid.alt{background:var(--mist)}
+.inner{max-width:1068px;margin:0 auto;padding:clamp(64px,10vw,130px) 22px}
+.solid .eyebrow,.solid h2,.lede{text-align:center;margin-left:auto;margin-right:auto}
+.solid .eyebrow{display:block}
+.solid h2{font-weight:600;font-size:clamp(36px,5.6vw,64px);line-height:1.05;letter-spacing:-.035em;margin:6px auto 16px;max-width:16ch;text-wrap:balance}
+.solid h2 em{font-style:normal}
+.lede{max-width:44em;color:var(--grey);font-size:clamp(17px,1.8vw,21px);line-height:1.4;margin-bottom:44px}
+.tw{overflow-x:auto;border-radius:22px;background:var(--mist);padding:6px 22px}
+.alt .tw{background:var(--white)}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:17px}
+th,td{text-align:left;padding:15px 0;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-size:14px;font-weight:600;color:var(--ink)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;padding-left:20px}
+td:first-child{color:var(--grey)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tile{background:var(--white);border-radius:26px;padding:30px 28px}
+.tile .v{font-weight:600;letter-spacing:-.045em;color:var(--ink);font-size:clamp(48px,6vw,80px);line-height:1}
+.tile .v small{font-size:.38em;font-weight:600;color:var(--grey);margin-left:4px;letter-spacing:-.02em}
+.tile p{margin:12px 0 0;color:var(--grey)}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.steps li{background:var(--mist);border-radius:26px;padding:26px 24px;color:var(--grey)}
+.steps b{display:block;color:var(--ink);font-weight:600;font-size:21px;letter-spacing:-.025em;margin:12px 0 4px}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:4px 11px;border-radius:99px;background:var(--white);color:var(--grey)}
+.pill.done{background:var(--ink);color:var(--white)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.two>div{background:var(--white);border-radius:26px;padding:30px 28px}
+.two p{color:var(--grey);margin:0 0 12px}
+.two h3{font-weight:600;font-size:24px;letter-spacing:-.025em;margin:0 0 10px}
+footer{background:var(--mist);position:relative;z-index:5}
+footer .inner{padding-top:18px;padding-bottom:26px;display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;font-size:12px;letter-spacing:-.01em;color:var(--grey);border-top:1px solid var(--line);max-width:1024px}
+
+@media (max-width:760px){
+  nav a:not(.btn){display:none}
+  .big{font-size:21vw;font-size:min(21vw,30svh);max-width:100%} .big.long{font-size:15vw;font-size:min(15vw,26svh)}
+  .hero,.ch{padding-left:14px;padding-right:14px;padding-bottom:max(16px,env(safe-area-inset-bottom))}
+  .card,.hero .card{width:100%;padding:18px 18px 16px;background:rgba(255,255,255,.78);border-radius:24px;box-shadow:0 0 0 1px rgba(0,0,0,.05),0 10px 30px rgba(0,0,0,.08);-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px)}
+  .card,.hero .card{padding:14px 16px 14px;border-radius:20px}
+  .card h2{font-size:22px;margin:4px 0 8px} .hero .card h1{font-size:24px;margin:2px auto 8px}
+  .hero .card p{font-size:15px} .cue{margin-top:10px;font-size:15px}
+  .card p{font-size:15px;line-height:1.4;margin-bottom:8px}
+  .card dl{font-size:13px} .card dt,.card dd{padding:6px 0} .card dt{padding-right:16px}
+  .eyebrow{font-size:13px}
+  .axis{font-size:11px}
+  header{height:44px} .mark{font-size:10px;letter-spacing:.26em}
+  .solid h2{font-size:30px} .lede{font-size:16px;margin-bottom:28px} .inner{padding-top:56px;padding-bottom:56px}
+  .tile{padding:22px 20px;border-radius:22px} .tile .v{font-size:44px} .tile p,.steps li,.two p{font-size:15px}
+  .steps li,.two>div{padding:20px;border-radius:22px} .steps b{font-size:18px} .two h3{font-size:20px}
+  .switch{display:flex} .switch button{flex:1;min-height:40px;padding:8px 10px}
+  .tiles,.steps,.two{grid-template-columns:1fr;gap:14px}
+  .tw{padding:4px 14px;border-radius:20px} table{font-size:14px;min-width:0} td.n,th.n{white-space:normal;padding-left:10px} th,td{padding:12px 0}
+  .lab{font-size:11px;padding:4px 9px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="sweep"></div>
+<canvas id="stage" aria-hidden="true"></canvas>
+<div id="labels" aria-hidden="true"></div>
+
+<header>
+  <a class="mark" href="#top">Satat <span>Electric</span></a>
+  <nav aria-label="Sections">
+    <a href="#motor">Motor</a>
+    <a href="#specs">Specs</a>
+    <a href="#status">Status</a>
+    <a class="btn" href="#about">Company</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero" data-ch="0">
+    <p class="big" aria-hidden="true">SATAT</p>
+    <div class="card">
+      <h1>Traction motors built for continuous duty.</h1>
+      <p>A 48 V brushless motor for light electric vehicles, with a rotor that needs no rare-earth magnets.</p>
+      <div class="cue"><a href="#motor">Take it apart</a><a href="#specs">See the specs</a></div>
+    </div>
+  </section>
+
+  <section class="ch" id="motor" data-ch="1">
+    <p class="big" aria-hidden="true">28 FINS</p>
+    <div class="card">
+      <div class="eyebrow">Housing</div>
+      <h2>Finned aluminium shell</h2>
+      <p>The stator is shrunk into a 6061 aluminium housing. Twenty-eight fins carry heat away with no fan and no liquid.</p>
+      <dl><dt>Outside</dt><dd>Ø162 mm, 96 mm long</dd><dt>Mounting</dt><dd>Ø110 pilot, 4 × M8</dd><dt>Motor mass</dt><dd>about 10 kg</dd></dl>
+    </div>
+  </section>
+
+  <section class="ch" data-ch="2">
+    <p class="big" aria-hidden="true">12 COILS</p>
+    <div class="card">
+      <div class="eyebrow">Stator and winding</div>
+      <h2>Twelve teeth, twelve coils</h2>
+      <p>One coil on each tooth. Short end turns mean less copper doing no work, and the coils can be wound by machine.</p>
+      <dl><dt>Core</dt><dd>Ø150 × 60 mm, 0.35 mm steel</dd><dt>Winding</dt><dd>3 phase, star, 4 coils per phase</dd><dt>Air gap</dt><dd>0.7 mm</dd></dl>
+    </div>
+  </section>
+
+  <section class="ch" data-ch="3">
+    <p class="big" aria-hidden="true">10 POLES</p>
+    <div class="card">
+      <div class="eyebrow">Rotor core</div>
+      <h2>Ten poles of steel</h2>
+      <p>In the ferrite rotor the magnets stand on edge like spokes. Each steel wedge between them is one pole, fed by two magnets at once.</p>
+      <dl><dt>Diameter</dt><dd>88.6 mm</dd><dt>Rim bridges</dt><dd>0.6 mm</dd><dt>Hub ribs</dt><dd>1.0 mm</dd></dl>
+      <div class="switch" role="group" aria-label="Rotor type">
+        <button type="button" id="btn-fe" aria-pressed="true">Ferrite rotor</button>
+        <button type="button" id="btn-nd" aria-pressed="false">Neodymium rotor</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="ch" data-ch="4">
+    <p class="big" aria-hidden="true">FERRITE</p>
+    <div class="card">
+      <div class="eyebrow">Magnets</div>
+      <h2>No rare earths</h2>
+      <p>Ferrite is iron oxide. It costs about a tenth as much as neodymium and does not depend on a single country's exports.</p>
+      <p>The same stator also takes a neodymium rotor where a customer needs the most torque from the smallest package.</p>
+      <dl><dt>Ferrite</dt><dd>10 bars, 26.4 × 8.8 × 60 mm</dd><dt>Neodymium</dt><dd>10 bars, 20 × 4 × 60 mm</dd></dl>
+    </div>
+  </section>
+
+  <section class="ch" data-ch="5">
+    <p class="big" aria-hidden="true">Ø25 MM</p>
+    <div class="card">
+      <div class="eyebrow">Shaft and bearings</div>
+      <h2>A shaft that stays out of the circuit</h2>
+      <p>The ferrite rotor rides on a non-magnetic stainless shaft, so the magnets' flux goes to the air gap and not through the hub.</p>
+      <dl><dt>Shaft</dt><dd>Ø25 mm seat, Ø20 mm drive end</dd><dt>Bearings</dt><dd>6204 and 6205, sealed</dd></dl>
+    </div>
+  </section>
+
+  <section class="ch" data-ch="6">
+    <p class="big" aria-hidden="true">56 PARTS</p>
+    <div class="card">
+      <div class="eyebrow">All of it</div>
+      <h2>Fifty-six parts, one axis</h2>
+      <p>Everything on the centre line, drive end first. Only the rotor core, the magnets and the shaft differ between the two versions.</p>
+    </div>
+  </section>
+
+  <section class="ch" data-ch="7">
+    <p class="big long" aria-hidden="true">3,000 RPM</p>
+    <div class="card">
+      <div class="eyebrow">Together</div>
+      <h2>And it keeps turning</h2>
+      <p>Rated at 3,000 rpm on a 48 V battery. Sold with a matched controller.</p>
+    </div>
+  </section>
+
+  <section class="solid" id="specs">
+    <div class="inner">
+      <div class="eyebrow">Specifications</div>
+      <h2>One stator, two rotors</h2>
+      <p class="lede">Both versions share the stator, housing, bearings and controller. Figures are from two-dimensional finite-element simulation; a built motor will give a few percent less.</p>
+      <div class="tw"><table>
+        <tr><th>At 3,000 rpm, 48 V</th><th class="n">Ferrite rotor</th><th class="n">Neodymium rotor</th></tr>
+        <tr><td>Rated torque</td><td class="n">8.9 N·m</td><td class="n">11.4 N·m</td></tr>
+        <tr><td>Rated power</td><td class="n">2.8 kW</td><td class="n">3.6 kW</td></tr>
+        <tr><td>Phase current</td><td class="n">63 A rms</td><td class="n">79 A rms</td></tr>
+        <tr><td>Turns per coil</td><td class="n">5</td><td class="n">4</td></tr>
+        <tr><td>Magnet material</td><td class="n">Hard ferrite, 0.68 kg</td><td class="n">NdFeB N42SH, 0.36 kg</td></tr>
+        <tr><td>Rare-earth content</td><td class="n">None</td><td class="n">0.36 kg</td></tr>
+        <tr><td>Motor mass</td><td class="n">9.9 kg</td><td class="n">10.4 kg</td></tr>
+        <tr><td>Size</td><td class="n" colspan="2">Ø162 × 120 mm, 12 slots, 10 poles</td></tr>
+      </table></div>
+    </div>
+  </section>
+
+  <section class="solid alt" id="proof">
+    <div class="inner">
+      <div class="eyebrow">Simulation</div>
+      <h2>Checked in two solvers</h2>
+      <p class="lede">Each design was solved twice: once in our own finite-element code and once in FEMM 4.2, an open tool motor engineers have used for over twenty years.</p>
+      <div class="tiles">
+        <div class="tile"><div class="v">0.3<small>%</small></div><p>Largest difference between the two solvers on flux linkage, back-EMF and mean torque.</p></div>
+        <div class="tile"><div class="v">26.0<small>V</small></div><p>Phase voltage the neodymium version needs at rated load with magnets at 120 °C. The battery allows 27.7 V.</p></div>
+        <div class="tile"><div class="v">1.58<small>T</small></div><p>Peak flux density in the stator teeth under load, below the 1.7 T level where steel starts to saturate.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="solid" id="status">
+    <div class="inner">
+      <div class="eyebrow">Status</div>
+      <h2>Where the work stands</h2>
+      <p class="lede">This is a design-stage project. Nothing on this page has been built or tested yet, and every figure above comes from simulation.</p>
+      <ol class="steps">
+        <li><span class="pill done">Done</span><b>Design</b>Laminations, winding, both rotors and the full mechanical assembly are drawn.</li>
+        <li><span class="pill done">Done</span><b>Simulation</b>Solved in two independent tools, hot and at overload.</li>
+        <li><span class="pill">Next</span><b>Measured steel</b>Rerun with test data for the chosen lamination grade.</li>
+        <li><span class="pill">Next</span><b>Prototype</b>Laser-cut laminations and a dynamometer test.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="solid alt" id="about">
+    <div class="inner">
+      <div class="eyebrow">Company</div>
+      <h2>Steel and software</h2>
+      <div class="two">
+        <div>
+          <h3>Two founders</h3>
+          <p>One has spent twenty years in electrical steel, the material a motor's efficiency depends on. The other has spent twenty years building software and businesses.</p>
+          <p>Satat Electric is based in Bengaluru, India.</p>
+        </div>
+        <div>
+          <h3>What we are building</h3>
+          <p>Traction motors and matched controllers for three-wheelers, utility vehicles and other light electric vehicles, designed so the magnet supply is never the weak link.</p>
+          <p>Contact details will be added here.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="inner"><span>Satat Electric</span><span>Draft design. Simulated figures. Not yet built or tested.</span></div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
